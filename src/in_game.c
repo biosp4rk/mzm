@@ -13,6 +13,7 @@
 #include "init_helpers.h"
 #include "hud_generic.h"
 #include "display.h"
+#include "battle.h"
 
 #include "data/hud_data.h"
 
@@ -87,7 +88,9 @@ u32 InGameHandler(void)
             else
 #endif // DEBUG
             {
-                if ((gChangedInput & gButtonAssignments.pause || gPauseScreenFlag != PAUSE_SCREEN_NONE) && ProcessPauseButtonPress())
+                if (BattleCheckStartTransition())
+                    gSubGameMode1++;
+                else if ((gChangedInput & gButtonAssignments.pause || gPauseScreenFlag != PAUSE_SCREEN_NONE) && ProcessPauseButtonPress())
                     gSubGameMode1++;
     
                 if (gSubGameMode1 == SUB_GAME_MODE_PLAYING)
@@ -537,6 +540,11 @@ void InitAndLoadGenerics(void)
         gTourianEscapeCutsceneStage = 0;
     } while(0);
 #endif // REGION_EU_BETA
+
+    if (gPauseScreenFlag == PAUSE_SCREEN_BATTLE)
+        BattleApplyResult();
+    else if (gPauseScreenFlag == PAUSE_SCREEN_NONE)
+        gBattleRequest.active = FALSE;
 
     gIsLoadingFile = FALSE;
     gPauseScreenFlag = PAUSE_SCREEN_NONE;

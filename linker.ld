@@ -263,6 +263,8 @@ SECTIONS {
         *libgcc.a:_muldi3.o(.text);
         *libgcc.a:_negdi2.o(.text);
         *libc.a:memcpy.o(.text);
+
+        src/battle.o(.text);
     } >rom
 
     .rodata : ALIGN(2) {
@@ -780,6 +782,9 @@ SECTIONS {
         src/data/shortcut_pointers.o(.rodata);
         src/data/cable_link_data.o(.rodata);
         sTransferRom_After = .;
+
+        src/battle.o(.rodata);
+        src/data/battle_data.o(.rodata);
     } >rom
 
     .data : ALIGN(2) {

@@ -42,6 +42,7 @@
 #include "sprite_debris.h"
 #include "oam.h"
 #include "temp_globals.h"
+#include "battle.h"
 
 #ifdef RAM_PADDING
 IWRAM_DATA u8 gUnk_3005908[8] = {};
@@ -69,3 +70,6 @@ IWRAM_DATA u8 gUnk_3005B55[11] = {};
 #endif
 
 IWRAM_DATA struct LinkInfo gLink = {};
+
+IWRAM_DATA struct BattleRequest gBattleRequest = {};
+IWRAM_DATA u8 gBattleResult = 0;

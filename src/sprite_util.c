@@ -1,3 +1,4 @@
+#include "battle.h"
 #include "sprite_util.h"
 #include "gba.h"
 #include "oam.h"
@@ -126,6 +127,11 @@ boolu8 SpriteUtilTakeDamageFromSprite(boolu8 kbFlag, struct SpriteData* pSprite,
 {
     u16 damage;
     SuitMiscFlags flags;
+
+    // Touching an enemy starts a battle instead of hurting.
+    // Return FALSE so the callers don't apply knockback.
+    if (BattleTryStart(pSprite))
+        return FALSE;
 
     // Get damage
     if (pSprite->properties & SP_SECONDARY_SPRITE)

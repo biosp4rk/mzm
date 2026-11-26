@@ -1,4 +1,5 @@
 #include "syscalls.h"
+#include "battle.h"
 #include "data/generic_data.h"
 #include "data/menus/language_select_data.h"
 
@@ -155,9 +156,31 @@ void agbmain(void)
                             gSubGameMode1 = 0;
                         }
                     }
+                    else if (gPauseScreenFlag == PAUSE_SCREEN_BATTLE)
+                    {
+                        gMainGameMode = GM_BATTLE;
+                    }
                     else
                     {
                         gMainGameMode = GM_MAP_SCREEN;
+                    }
+                }
+                break;
+
+            case GM_BATTLE:
+                if (BattleHandler())
+                {
+                    gSubGameMode1 = 0;
+                    if (gBattleResult == BATTLE_RESULT_DEFEAT)
+                    {
+                        gBattleRequest.active = FALSE;
+                        gBattleResult = BATTLE_RESULT_NONE;
+                        gPauseScreenFlag = PAUSE_SCREEN_NONE;
+                        gMainGameMode = GM_GAMEOVER;
+                    }
+                    else
+                    {
+                        gMainGameMode = GM_INGAME;
                     }
                 }
                 break;
